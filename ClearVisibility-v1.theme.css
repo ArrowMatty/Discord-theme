@@ -212,15 +212,14 @@
   border-radius: 6px !important;
 }
 
-/* 4. Riattiva il logo Discord originale dentro al tasto Home */
-/* 4. Riattiva il logo Discord originale dentro al tasto Home */
+/* 4. Logo Discord nel tasto Home piccolo e centrato come l'originale */
 [class*="childWrapper_"] > svg {
   background: none !important;
-  width: 26px !important;
-  height: 26px !important;
+  transform: scale(0.55) !important;
 }
 [class*="childWrapper_"] path {
   display: block !important;
   fill: #ffffff !important;
   filter: drop-shadow(0 0 5px rgba(176, 38, 255, 0.9)) !important;
 }
+
