@@ -88,61 +88,55 @@
   --muted-text: #787888 !important;
 }
 /* =========================================
-   EFFETTO GLOW VIOLA NEON SUI BORDI
+   EFFETTO GLOW VIOLA NEON (UNIVERSALE)
    ========================================= */
 
-/* 1. Barra dei messaggi (glow fisso + intenso quando scrivi) */
-.channelTextArea_2x8-Qn {
-  border: 1px solid rgba(176, 38, 255, 0.55) !important;
-  box-shadow: 0 0 12px rgba(176, 38, 255, 0.35), inset 0 0 6px rgba(176, 38, 255, 0.15) !important;
-  transition: all 0.25s ease !important;
+/* 1. Barra dei messaggi */
+[class*="channelTextArea_"] {
+  border: 1.5px solid rgba(176, 38, 255, 0.7) !important;
+  box-shadow: 0 0 15px rgba(176, 38, 255, 0.5), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
+  transition: all 0.2s ease !important;
 }
-.channelTextArea_2x8-Qn:focus-within {
-  border-color: #b026ff !important;
-  box-shadow: 0 0 20px rgba(176, 38, 255, 0.75), inset 0 0 10px rgba(176, 38, 255, 0.25) !important;
+[class*="channelTextArea_"]:focus-within {
+  border-color: #d566ff !important;
+  box-shadow: 0 0 25px rgba(176, 38, 255, 0.9), inset 0 0 12px rgba(176, 38, 255, 0.4) !important;
 }
 
 /* 2. Canale / DM attivo e selezionato */
-.wrapper_TNyK-N.modeSelected_TNyK-N .link_TNyK-N,
-.interactive_zln_tS.interactiveSelected_zln_tS {
-  box-shadow: 0 0 15px rgba(176, 38, 255, 0.65) !important;
+[class*="modeSelected_"] [class*="link_"],
+[class*="interactiveSelected_"] {
+  box-shadow: 0 0 16px rgba(176, 38, 255, 0.75) !important;
+  filter: drop-shadow(0 0 6px rgba(176, 38, 255, 0.6)) !important;
 }
 
 /* 3. Bordo luminoso sul pannello canali e lista server */
-.sidebarList_pog62O {
-  border-top: 1px solid rgba(176, 38, 255, 0.45) !important;
-  border-left: 1px solid rgba(176, 38, 255, 0.45) !important;
-  box-shadow: -2px -2px 15px rgba(176, 38, 255, 0.2) !important;
+[class*="sidebarList_"] {
+  border-top: 1.5px solid rgba(176, 38, 255, 0.6) !important;
+  border-left: 1.5px solid rgba(176, 38, 255, 0.6) !important;
+  box-shadow: inset 2px 2px 15px rgba(176, 38, 255, 0.25) !important;
 }
 
-/* 4. Barra di ricerca in alto */
-.searchBar__97492,
-.container_a45028 {
-  border: 1px solid rgba(176, 38, 255, 0.45) !important;
-  box-shadow: 0 0 10px rgba(176, 38, 255, 0.25) !important;
-}
-.searchBar__97492:focus-within,
-.container_a45028:focus-within {
-  border-color: #b026ff !important;
-  box-shadow: 0 0 16px rgba(176, 38, 255, 0.65) !important;
+/* 4. Barra di ricerca in alto e nei DM */
+[class*="searchBar_"],
+[class*="searchBarComponent_"] {
+  border: 1px solid rgba(176, 38, 255, 0.6) !important;
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.4) !important;
 }
 
 /* 5. Finestre popup, menu a tendina e modali */
-.menu_M3qk4j,
-.wrapper_Z0MHyc,
-.popover_DpHsW6,
-.messagesPopoutWrap_6bgemo,
-.contentWrapper_58b0l2,
-.outer_P1YEjQ,
-.root__KoJTP {
-  border: 1px solid rgba(176, 38, 255, 0.6) !important;
-  box-shadow: 0 0 22px rgba(176, 38, 255, 0.4) !important;
+[class*="menu_"],
+[class*="messagesPopoutWrap_"],
+[class*="contentWrapper_"][class*="emojiPicker"],
+[class*="outer_"][class*="user-profile"] {
+  border: 1.5px solid rgba(176, 38, 255, 0.75) !important;
+  box-shadow: 0 0 25px rgba(176, 38, 255, 0.55) !important;
 }
 
-/* 6. Rendi nero anche il profilo laterale Nitro (es. "THE WORLD") */
-.user-profile-sidebar-redesign {
+/* 6. Pannello profilo laterale destro (es. "THE WORLD") */
+[class*="user-profile-sidebar"] {
   --profile-gradient-primary-color: #05030a !important;
   --profile-gradient-secondary-color: #05030a !important;
-  border-left: 1px solid rgba(176, 38, 255, 0.4) !important;
+  border-left: 1.5px solid rgba(176, 38, 255, 0.6) !important;
+  box-shadow: inset 3px 0 15px rgba(176, 38, 255, 0.2) !important;
 }
 
