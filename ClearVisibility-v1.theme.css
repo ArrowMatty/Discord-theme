@@ -92,7 +92,7 @@
    SOLO BORDO VIOLA NEON SU SELEZIONE, HOVER E HOME
    ========================================= */
 
-/* 1. Togli il riempimento viola pieno e lascia solo il bordo neon su canali/DM/schede selezionate */
+/* 1. Rimuovi lo sfondo pieno dai canali, DM e schede selezionate */
 [class*="modeSelected_"] [class*="link_"]::before,
 [class*="interactiveSelected_"]::before,
 [class*="themed_"][class*="selected_"],
@@ -101,6 +101,7 @@
   animation: none !important;
 }
 
+/* 2. Applica SOLO il bordo viola neon luminoso sugli elementi attivi/selezionati */
 [class*="modeSelected_"] [class*="link_"],
 [class*="interactiveSelected_"],
 [class*="themed_"][class*="selected_"],
@@ -111,7 +112,7 @@
   border-radius: 6px !important;
 }
 
-/* 2. Bordo viola neon leggero quando passi il mouse (hover) */
+/* 3. Bordo viola neon leggero anche quando passi il mouse (hover) */
 [class*="wrapper_"][class*="link_"]:hover,
 [class*="interactive_"]:hover,
 [class*="peopleListItem_"]:hover,
@@ -121,7 +122,7 @@
   border-radius: 6px !important;
 }
 
-/* 3. Barra dei messaggi e ricerca: bordo neon solo quando ci clicchi dentro */
+/* 4. Barra dei messaggi: bordo sottile normale, glow viola intenso solo quando ci clicchi dentro */
 [class*="channelTextArea_"] {
   border: 1px solid rgba(176, 38, 255, 0.3) !important;
   box-shadow: none !important;
@@ -132,6 +133,7 @@
   box-shadow: 0 0 16px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.2) !important;
 }
 
+/* 5. Barra di ricerca: bordo neon solo quando ci clicchi dentro */
 [class*="searchBar_"],
 [class*="searchBarComponent_"] {
   border: 1px solid rgba(176, 38, 255, 0.25) !important;
@@ -144,7 +146,13 @@
   box-shadow: 0 0 14px rgba(176, 38, 255, 0.65) !important;
 }
 
-/* 4. Tasto Home: solo bordo viola neon + logo Discord nativo */
+/* 6. Pannello profilo laterale destro nero uniforme */
+[class*="user-profile-sidebar"] {
+  --profile-gradient-primary-color: #05030a !important;
+  --profile-gradient-secondary-color: #05030a !important;
+}
+
+/* 7. Tasto Home (e icone server selezionate) con solo bordo viola neon */
 [class*="wrapper_"][class*="selected_"] [class*="childWrapper_"],
 [class*="wrapper_"]:hover [class*="childWrapper_"] {
   background-color: rgba(176, 38, 255, 0.08) !important;
@@ -153,11 +161,8 @@
   border-radius: 14px !important;
 }
 
-[class*="childWrapper_"] > svg {
-  background: none !important;
-}
-[class*="childWrapper_"] path {
-  display: block !important;
-  fill: #ffffff !important;
-  filter: drop-shadow(0 0 5px rgba(176, 38, 255, 0.9)) !important;
+/* Mantiene il logo Discord bianco/lilla luminoso dentro al tasto Home */
+[class*="childWrapper_"] svg {
+  color: #ffffff !important;
+  filter: drop-shadow(0 0 4px rgba(176, 38, 255, 0.8)) !important;
 }
