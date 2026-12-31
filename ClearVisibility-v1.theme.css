@@ -167,3 +167,57 @@
   filter: drop-shadow(0 0 4px rgba(176, 38, 255, 0.8)) !important;
 }
 
+/* =========================================================
+   FIX DEFINITIVO: ZERO RIEMPIMENTO + LOGO HOME DISCORD
+   ========================================================= */
+
+/* 1. Azzera la variabile di sfondo selezionato di ClearVision */
+:root,
+.theme-dark,
+.theme-darker,
+.theme-midnight,
+.visual-refresh {
+  --channel-selected-bg: transparent !important;
+  --hsl-channel-selected-bg: transparent !important;
+}
+
+/* 2. Svuota il link interno e nascondi la barra animata ::before */
+[class*="interactiveSelected_"],
+[class*="interactiveSelected_"] > a,
+[class*="interactiveSelected_"] [class*="layout_"],
+[class*="modeSelected_"] [class*="link_"],
+[class*="modeSelected_"] [class*="link_"] > div,
+[aria-selected="true"][class*="item_"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+[class*="interactiveSelected_"]::before,
+[class*="interactiveSelected_"]::after,
+[class*="interactiveSelected_"] > a::before,
+[class*="modeSelected_"] [class*="link_"]::before,
+[class*="modeSelected_"] [class*="link_"]::after {
+  display: none !important;
+  content: none !important;
+  background: transparent !important;
+}
+
+/* 3. Lascia SOLO il bordo viola neon luminoso sull'elemento selezionato */
+[class*="interactiveSelected_"],
+[class*="modeSelected_"] [class*="link_"],
+[aria-selected="true"][class*="item_"] {
+  background: rgba(176, 38, 255, 0.06) !important;
+  border: 1.5px solid #b026ff !important;
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
+  border-radius: 6px !important;
+}
+
+/* 4. Riattiva il logo Discord originale dentro al tasto Home */
+[class*="childWrapper_"] > svg {
+  background: none !important;
+}
+[class*="childWrapper_"] path {
+  display: block !important;
+  fill: #ffffff !important;
+  filter: drop-shadow(0 0 5px rgba(176, 38, 255, 0.9)) !important;
+}
