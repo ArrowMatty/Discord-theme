@@ -1,0 +1,108 @@
+/**
+ * @name ClearVisibility v1 for BetterDiscord
+ * @author ArrowMatty
+ * @version 7.0.1
+ * @description Highly customizable theme for BetterDiscord.
+ */
+
+/* IMPORT CSS */
+@import url("https://arrowmatty.github.io/Discord-theme/main.css");
+@import url("https://arrowmatty.github.io/Discord-theme/betterdiscord.css");
+
+
+/* SETTINGS */
+:root {
+  /* ACCENT COLORS - Viola Neon elettrico */
+  --main-color: #b026ff;
+  --hover-color: #8a00e6;
+  --success-color: #00ff88;
+  --danger-color: #ff1e56;
+
+  /* STATUS COLORS */
+  --online-color: #00ff88;
+  --idle-color: #ffb800;
+  --dnd-color: #ff1e56;
+  --streaming-color: #b026ff;
+  --offline-color: #555560;
+
+  /* APP BACKGROUND - Nero profondo con riflessi viola neon */
+  --background-shading-percent: 100%;
+  --background-image: none;
+  --background-position: center;
+  --background-size: cover;
+  --background-attachment: fixed;
+  --background-filter: brightness(0.3) contrast(1.3) saturate(1.8);
+
+  /* USER POPOUT & MODAL BACKGROUND */
+  --user-popout-image: var(--background-image);
+  --user-popout-position: var(--background-position);
+  --user-popout-size: var(--background-size);
+  --user-popout-attachment: var(--background-attachment);
+  --user-popout-filter: var(--background-filter);
+  --user-modal-image: var(--background-image);
+  --user-modal-position: var(--background-position);
+  --user-modal-size: var(--background-size);
+  --user-modal-attachment: var(--background-attachment);
+  --user-modal-filter: var(--background-filter);
+
+  /* HOME ICON */
+  --home-icon: none;
+  --home-size: cover;
+
+  /* FONTS */
+  --main-font: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --code-font: Consolas, "gg mono", "Liberation Mono", Menlo, Courier, monospace;
+
+  /* CHANNEL COLORS */
+  --channel-normal: #d0d0d8;
+  --channel-muted: #5a5a66;
+  --channel-hover: #ffffff;
+  --channel-selected: #ffffff;
+  --channel-selected-bg: var(--main-color);
+  --channel-unread: #d566ff;
+  --channel-unread-hover: var(--main-color);
+
+  /* ACCESSIBILITY */
+  --focus-color: var(--main-color);
+}
+
+/* THEME SPECIFIC SHADING - Nero assoluto con riflesso viola */
+:is(.theme-light, .theme-dark .theme-light) {
+  --background-shading: rgba(252, 252, 252, 0.3);
+  --card-shading: rgba(252, 252, 252, 0.3);
+  --popout-shading: rgba(252, 252, 252, 0.7);
+  --modal-shading: rgba(252, 252, 252, 0.5);
+  --input-shading: rgba(0, 0, 0, 0.3);
+  --normal-text: #36363c;
+  --muted-text: #75757e;
+}
+
+:is(.theme-dark, .theme-light .theme-dark) {
+  --background-shading: rgba(4, 3, 8, 0.88);
+  --card-shading: rgba(10, 8, 18, 0.65);
+  --popout-shading: rgba(4, 3, 8, 0.94);
+  --modal-shading: rgba(4, 3, 8, 0.9);
+  --input-shading: rgba(176, 38, 255, 0.14);
+  --normal-text: #f2f2f7;
+  --muted-text: #8c8c9c;
+}
+
+:is(.theme-darker, .theme-light .theme-darker) {
+  --background-shading: rgba(2, 2, 5, 0.92);
+  --card-shading: rgba(8, 6, 14, 0.72);
+  --popout-shading: rgba(2, 2, 5, 0.96);
+  --modal-shading: rgba(2, 2, 5, 0.94);
+  --input-shading: rgba(176, 38, 255, 0.14);
+  --normal-text: #f6f6fa;
+  --muted-text: #828292;
+}
+
+:is(.theme-midnight, .theme-light .theme-midnight) {
+  --background-shading: rgba(0, 0, 0, 0.96);
+  --card-shading: rgba(5, 4, 10, 0.82);
+  --popout-shading: rgba(0, 0, 0, 0.98);
+  --modal-shading: rgba(0, 0, 0, 0.96);
+  --input-shading: rgba(176, 38, 255, 0.14);
+  --normal-text: #f6f6fa;
+  --muted-text: #787888;
+}
