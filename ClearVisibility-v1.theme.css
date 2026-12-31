@@ -87,3 +87,77 @@
   --normal-text: #f6f6fa !important;
   --muted-text: #787888 !important;
 }
+
+/* =========================================
+   SOLO BORDO VIOLA NEON SU SELEZIONE, HOVER E HOME
+   ========================================= */
+
+/* 1. Togli il riempimento viola pieno e lascia solo il bordo neon su canali/DM/schede selezionate */
+[class*="modeSelected_"] [class*="link_"]::before,
+[class*="interactiveSelected_"]::before,
+[class*="themed_"][class*="selected_"],
+[class*="item_"][class*="active_"] {
+  background: rgba(176, 38, 255, 0.08) !important;
+  animation: none !important;
+}
+
+[class*="modeSelected_"] [class*="link_"],
+[class*="interactiveSelected_"],
+[class*="themed_"][class*="selected_"],
+[class*="item_"][class*="active_"] {
+  background: rgba(176, 38, 255, 0.08) !important;
+  border: 1.5px solid #b026ff !important;
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.65), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
+  border-radius: 6px !important;
+}
+
+/* 2. Bordo viola neon leggero quando passi il mouse (hover) */
+[class*="wrapper_"][class*="link_"]:hover,
+[class*="interactive_"]:hover,
+[class*="peopleListItem_"]:hover,
+[class*="member_"]:hover [class*="memberInner_"] {
+  border: 1px solid rgba(176, 38, 255, 0.55) !important;
+  box-shadow: 0 0 10px rgba(176, 38, 255, 0.35) !important;
+  border-radius: 6px !important;
+}
+
+/* 3. Barra dei messaggi e ricerca: bordo neon solo quando ci clicchi dentro */
+[class*="channelTextArea_"] {
+  border: 1px solid rgba(176, 38, 255, 0.3) !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+}
+[class*="channelTextArea_"]:focus-within {
+  border: 1.5px solid #b026ff !important;
+  box-shadow: 0 0 16px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.2) !important;
+}
+
+[class*="searchBar_"],
+[class*="searchBarComponent_"] {
+  border: 1px solid rgba(176, 38, 255, 0.25) !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+}
+[class*="searchBar_"]:focus-within,
+[class*="searchBarComponent_"]:focus-within {
+  border: 1.5px solid #b026ff !important;
+  box-shadow: 0 0 14px rgba(176, 38, 255, 0.65) !important;
+}
+
+/* 4. Tasto Home: solo bordo viola neon + logo Discord nativo */
+[class*="wrapper_"][class*="selected_"] [class*="childWrapper_"],
+[class*="wrapper_"]:hover [class*="childWrapper_"] {
+  background-color: rgba(176, 38, 255, 0.08) !important;
+  border: 1.5px solid #b026ff !important;
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
+  border-radius: 14px !important;
+}
+
+[class*="childWrapper_"] > svg {
+  background: none !important;
+}
+[class*="childWrapper_"] path {
+  display: block !important;
+  fill: #ffffff !important;
+  filter: drop-shadow(0 0 5px rgba(176, 38, 255, 0.9)) !important;
+}
