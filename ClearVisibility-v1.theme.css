@@ -13,17 +13,29 @@
 .theme-darker,
 .theme-midnight,
 .visual-refresh {
-  /* Sfondi principali neri */
+  /* Nuove variabili Visual Refresh per Nero Assoluto */
+  --bg-base-primary: #030206 !important;
+  --bg-base-secondary: #020104 !important;
+  --bg-base-tertiary: #000000 !important;
+  --bg-surface-overlay: #05030a !important;
+  --bg-surface-raised: #05030a !important;
+  --background-surface-high: #05030a !important;
+  --background-surface-higher: #070410 !important;
+  --background-surface-highest: #090612 !important;
+  --background-base-low: #020104 !important;
+  --background-base-lower: #010002 !important;
+  --background-base-lowest: #000000 !important;
+
+  /* Vecchie variabili compatibilità */
   --bg-overlay-app-frame: #000000 !important;
-  --background-primary: #05030a !important;
-  --background-secondary: #030206 !important;
-  --background-secondary-alt: #020104 !important;
+  --background-primary: #030206 !important;
+  --background-secondary: #020104 !important;
+  --background-secondary-alt: #010002 !important;
   --background-tertiary: #000000 !important;
-  --background-floating: #070410 !important;
-  --background-mobile-primary: #05030a !important;
-  --background-mobile-secondary: #030206 !important;
-  --channeltextarea-background: #090612 !important;
-  --home-background: #05030a !important;
+  --background-floating: #05030a !important;
+  --channeltextarea-background: #070410 !important;
+  --home-background: #030206 !important;
+  --card-primary-bg: #05030a !important;
 
   /* Colori accento Viola Neon */
   --brand-experiment: #b026ff !important;
@@ -43,6 +55,7 @@
   --header-primary: #ffffff !important;
   --header-secondary: #a0a0b0 !important;
 }
+
 
 /* =========================================
    2. SOLO BORDO VIOLA NEON SU SELEZIONE E HOVER
