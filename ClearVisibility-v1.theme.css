@@ -152,7 +152,7 @@
   --profile-gradient-secondary-color: #05030a !important;
 }
 
-/* 7. Tasto Home con logo Discord e solo bordo viola neon */
+/* 7. Tasto Home con logo Discord nativo e solo bordo viola neon */
 [class*="wrapper_"][class*="selected_"] [class*="childWrapper_"],
 [class*="wrapper_"]:hover [class*="childWrapper_"] {
   background-color: rgba(176, 38, 255, 0.08) !important;
@@ -161,6 +161,16 @@
   border-radius: 14px !important;
 }
 
+/* Riattiva il logo originale di Discord e rimuove il link rotto */
 [class*="childWrapper_"] > svg {
+  background: none !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+[class*="childWrapper_"] path {
+  display: block !important;
+  fill: #ffffff !important;
   filter: drop-shadow(0 0 5px rgba(176, 38, 255, 0.9)) !important;
 }
+
