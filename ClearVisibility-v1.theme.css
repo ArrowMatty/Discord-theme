@@ -87,4 +87,62 @@
   --normal-text: #f6f6fa !important;
   --muted-text: #787888 !important;
 }
+/* =========================================
+   EFFETTO GLOW VIOLA NEON SUI BORDI
+   ========================================= */
+
+/* 1. Barra dei messaggi (glow fisso + intenso quando scrivi) */
+.channelTextArea_2x8-Qn {
+  border: 1px solid rgba(176, 38, 255, 0.55) !important;
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.35), inset 0 0 6px rgba(176, 38, 255, 0.15) !important;
+  transition: all 0.25s ease !important;
+}
+.channelTextArea_2x8-Qn:focus-within {
+  border-color: #b026ff !important;
+  box-shadow: 0 0 20px rgba(176, 38, 255, 0.75), inset 0 0 10px rgba(176, 38, 255, 0.25) !important;
+}
+
+/* 2. Canale / DM attivo e selezionato */
+.wrapper_TNyK-N.modeSelected_TNyK-N .link_TNyK-N,
+.interactive_zln_tS.interactiveSelected_zln_tS {
+  box-shadow: 0 0 15px rgba(176, 38, 255, 0.65) !important;
+}
+
+/* 3. Bordo luminoso sul pannello canali e lista server */
+.sidebarList_pog62O {
+  border-top: 1px solid rgba(176, 38, 255, 0.45) !important;
+  border-left: 1px solid rgba(176, 38, 255, 0.45) !important;
+  box-shadow: -2px -2px 15px rgba(176, 38, 255, 0.2) !important;
+}
+
+/* 4. Barra di ricerca in alto */
+.searchBar__97492,
+.container_a45028 {
+  border: 1px solid rgba(176, 38, 255, 0.45) !important;
+  box-shadow: 0 0 10px rgba(176, 38, 255, 0.25) !important;
+}
+.searchBar__97492:focus-within,
+.container_a45028:focus-within {
+  border-color: #b026ff !important;
+  box-shadow: 0 0 16px rgba(176, 38, 255, 0.65) !important;
+}
+
+/* 5. Finestre popup, menu a tendina e modali */
+.menu_M3qk4j,
+.wrapper_Z0MHyc,
+.popover_DpHsW6,
+.messagesPopoutWrap_6bgemo,
+.contentWrapper_58b0l2,
+.outer_P1YEjQ,
+.root__KoJTP {
+  border: 1px solid rgba(176, 38, 255, 0.6) !important;
+  box-shadow: 0 0 22px rgba(176, 38, 255, 0.4) !important;
+}
+
+/* 6. Rendi nero anche il profilo laterale Nitro (es. "THE WORLD") */
+.user-profile-sidebar-redesign {
+  --profile-gradient-primary-color: #05030a !important;
+  --profile-gradient-secondary-color: #05030a !important;
+  border-left: 1px solid rgba(176, 38, 255, 0.4) !important;
+}
 
