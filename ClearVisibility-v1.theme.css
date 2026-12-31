@@ -166,22 +166,4 @@
   color: #ffffff !important;
   filter: drop-shadow(0 0 4px rgba(176, 38, 255, 0.8)) !important;
 }
-/* FIX SPECIFICITÀ PER SVUOTARE IL RIEMPIMENTO VIOLA PIENO */
-.interactive_zln_tS.interactiveSelected_zln_tS::before,
-.wrapper_TNyK-N.modeSelected_TNyK-N .link_TNyK-N::before,
-[class*="interactive_"][class*="interactiveSelected_"]::before,
-[class*="wrapper_"][class*="modeSelected_"] [class*="link_"]::before {
-  display: none !important;
-  background: transparent !important;
-}
 
-.interactive_zln_tS.interactiveSelected_zln_tS,
-.wrapper_TNyK-N.modeSelected_TNyK-N .link_TNyK-N,
-[class*="interactive_"][class*="interactiveSelected_"],
-[class*="wrapper_"][class*="modeSelected_"] [class*="link_"] {
-  background: rgba(176, 38, 255, 0.08) !important;
-  background-color: rgba(176, 38, 255, 0.08) !important;
-  border: 1.5px solid #b026ff !important;
-  box-shadow: 0 0 12px rgba(176, 38, 255, 0.65), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
-  border-radius: 6px !important;
-}
