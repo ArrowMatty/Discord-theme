@@ -2,42 +2,44 @@
  * @name ClearVisibility v1 for BetterDiscord
  * @author ArrowMatty
  * @version 1.0.0
- * @description Tema Viola Neon su Nero puro, 100% autonomo senza dipendenze esterne.
+ * @description Tema Viola Neon su Nero vellutato, 100% autonomo senza file esterni.
  */
 
 /* =========================================
-   1. COLORI BASE: NERO ASSOLUTO + VIOLA NEON
+   1. NERO PROFONDO VELLUTATO + VIOLA NEON
    ========================================= */
 :root,
 .theme-dark,
 .theme-darker,
 .theme-midnight,
 .visual-refresh {
-  /* Nuove variabili Visual Refresh per Nero Assoluto */
-  --bg-base-primary: #030206 !important;
-  --bg-base-secondary: #020104 !important;
+  /* Palette Nero Identica a ClearVision Dark/Midnight */
+  --bg-base-primary: #030207 !important;
+  --bg-base-secondary: #020105 !important;
   --bg-base-tertiary: #000000 !important;
-  --bg-surface-overlay: #05030a !important;
-  --bg-surface-raised: #05030a !important;
-  --background-surface-high: #05030a !important;
-  --background-surface-higher: #070410 !important;
-  --background-surface-highest: #090612 !important;
-  --background-base-low: #020104 !important;
-  --background-base-lower: #010002 !important;
+  --bg-surface-overlay: #06040d !important;
+  --bg-surface-raised: #06040d !important;
+  --background-surface-high: #06040d !important;
+  --background-surface-higher: #090613 !important;
+  --background-surface-highest: #0c081a !important;
+  --background-base-low: #020105 !important;
+  --background-base-lower: #010003 !important;
   --background-base-lowest: #000000 !important;
 
-  /* Vecchie variabili compatibilità */
   --bg-overlay-app-frame: #000000 !important;
-  --background-primary: #030206 !important;
-  --background-secondary: #020104 !important;
-  --background-secondary-alt: #010002 !important;
+  --background-primary: #030207 !important;
+  --background-secondary: #020105 !important;
+  --background-secondary-alt: #010003 !important;
   --background-tertiary: #000000 !important;
-  --background-floating: #05030a !important;
-  --channeltextarea-background: #070410 !important;
-  --home-background: #030206 !important;
-  --card-primary-bg: #05030a !important;
+  --background-floating: #06040d !important;
+  --channeltextarea-background: #080512 !important;
+  --home-background: #030207 !important;
+  --card-primary-bg: #06040d !important;
+  --background-mod-subtle: rgba(176, 38, 255, 0.06) !important;
+  --background-mod-normal: rgba(176, 38, 255, 0.1) !important;
+  --background-mod-strong: rgba(176, 38, 255, 0.16) !important;
 
-  /* Colori accento Viola Neon */
+  /* Colori Accento Viola Neon */
   --brand-experiment: #b026ff !important;
   --brand-experiment-500: #b026ff !important;
   --brand-experiment-560: #8a00e6 !important;
@@ -46,19 +48,67 @@
   --text-link: #d566ff !important;
   --focus-primary: #b026ff !important;
 
-  /* Testi e canali */
-  --channels-default: #c8c8d4 !important;
-  --interactive-normal: #c8c8d4 !important;
+  /* Testi ad alto contrasto */
+  --channels-default: #d0d0d8 !important;
+  --interactive-normal: #d0d0d8 !important;
   --interactive-hover: #ffffff !important;
   --interactive-active: #ffffff !important;
-  --interactive-muted: #555560 !important;
-  --header-primary: #ffffff !important;
-  --header-secondary: #a0a0b0 !important;
+  --interactive-muted: #5a5a66 !important;
+  --header-primary: #f6f6fa !important;
+  --header-secondary: #8c8c9c !important;
 }
 
+/* =========================================
+   2. SFONDI STRUTTURALI NERO ASSOLUTO (ZERO GRIGIO)
+   ========================================= */
+html, body, #app-mount,
+[class*="app_"],
+[class*="bg_"],
+[class*="layers_"],
+[class*="layer_"],
+[class*="base_"],
+[class*="content_"],
+[class*="chat_"],
+[class*="chatContent_"],
+[class*="scroller_"],
+[class*="peopleColumn_"],
+[class*="nowPlayingColumn_"],
+[class*="members_"],
+[class*="membersWrap_"],
+[class*="standardSidebarView_"],
+[class*="sidebarRegion_"],
+[class*="contentRegion_"] {
+  background-color: #030207 !important;
+}
+
+/* Barra laterale sinistra (server, canali, DM) ancora più profonda */
+[class*="guilds_"],
+[class*="sidebar_"],
+[class*="sidebarList_"],
+[class*="privateChannels_"],
+[class*="panels_"],
+[class*="panel_"] {
+  background-color: #010104 !important;
+}
+
+/* Barra superiore titolo */
+[class*="title_"][class*="container_"],
+[class*="themed_"][class*="container_"] {
+  background-color: #020106 !important;
+}
+
+/* Card "Attivi ora", menu e popup */
+[class*="outer_"][class*="interactive_"],
+[class*="itemCard_"],
+[class*="card_"],
+[class*="popout_"],
+[class*="menu_"] {
+  background-color: #070510 !important;
+  border: 1px solid rgba(176, 38, 255, 0.25) !important;
+}
 
 /* =========================================
-   2. SOLO BORDO VIOLA NEON SU SELEZIONE E HOVER
+   3. SOLO BORDO VIOLA NEON SU SELEZIONE, HOVER E HOME
    ========================================= */
 [class*="modeSelected_"] [class*="link_"],
 [class*="interactiveSelected_"],
@@ -80,11 +130,9 @@
   border-radius: 6px !important;
 }
 
-/* =========================================
-   3. BARRA MESSAGGI, RICERCA E TASTO HOME
-   ========================================= */
+/* Barra dei messaggi */
 [class*="channelTextArea_"] {
-  background: #080510 !important;
+  background: #080512 !important;
   border: 1px solid rgba(176, 38, 255, 0.35) !important;
   border-radius: 8px !important;
   transition: all 0.2s ease !important;
@@ -94,9 +142,10 @@
   box-shadow: 0 0 16px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.2) !important;
 }
 
+/* Barra di ricerca */
 [class*="searchBar_"],
 [class*="searchBarComponent_"] {
-  background: #080510 !important;
+  background: #080512 !important;
   border: 1px solid rgba(176, 38, 255, 0.3) !important;
   transition: all 0.2s ease !important;
 }
@@ -106,7 +155,7 @@
   box-shadow: 0 0 14px rgba(176, 38, 255, 0.65) !important;
 }
 
-/* Tasto Home (mantiene il logo Discord nativo e aggiunge solo il bordo neon) */
+/* Tasto Home (mantiene il logo Discord nativo + bordo viola neon) */
 [class*="wrapper_"][class*="selected_"] [class*="childWrapper_"],
 [class*="wrapper_"]:hover [class*="childWrapper_"] {
   background-color: rgba(176, 38, 255, 0.1) !important;
@@ -116,8 +165,8 @@
 
 /* Pannello profilo laterale destro nero uniforme */
 [class*="user-profile-sidebar"] {
-  --profile-gradient-primary-color: #05030a !important;
-  --profile-gradient-secondary-color: #05030a !important;
+  --profile-gradient-primary-color: #030207 !important;
+  --profile-gradient-secondary-color: #030207 !important;
 }
 
 /* =========================================
