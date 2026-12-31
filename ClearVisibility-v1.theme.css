@@ -13,8 +13,10 @@
 /* SETTINGS */
 :root {
   /* ACCENT COLORS - Viola Neon elettrico */
-  --main-color: #b026ff;
-  --hover-color: #8a00e6;
+  --main-color: #b026ff !important;
+  --hover-color: #8a00e6 !important;
+  --hsl-main-color: #b026ff !important;
+  --hsl-hover-color: #8a00e6 !important;
   --success-color: #00ff88;
   --danger-color: #ff1e56;
 
