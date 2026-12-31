@@ -88,55 +88,80 @@
   --muted-text: #787888 !important;
 }
 /* =========================================
-   EFFETTO GLOW VIOLA NEON (UNIVERSALE)
+   SOLO BORDO VIOLA NEON SU SELEZIONE, HOVER E HOME
    ========================================= */
 
-/* 1. Barra dei messaggi */
+/* 1. Rimuovi lo sfondo pieno dai canali, DM e schede selezionate */
+[class*="modeSelected_"] [class*="link_"]::before,
+[class*="interactiveSelected_"]::before,
+[class*="themed_"][class*="selected_"],
+[class*="item_"][class*="active_"] {
+  background: rgba(176, 38, 255, 0.08) !important;
+  animation: none !important;
+}
+
+/* 2. Applica SOLO il bordo viola neon luminoso sugli elementi attivi/selezionati */
+[class*="modeSelected_"] [class*="link_"],
+[class*="interactiveSelected_"],
+[class*="themed_"][class*="selected_"],
+[class*="item_"][class*="active_"] {
+  background: rgba(176, 38, 255, 0.08) !important;
+  border: 1.5px solid #b026ff !important;
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.65), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
+  border-radius: 6px !important;
+}
+
+/* 3. Bordo viola neon leggero anche quando passi il mouse (hover) */
+[class*="wrapper_"][class*="link_"]:hover,
+[class*="interactive_"]:hover,
+[class*="peopleListItem_"]:hover,
+[class*="member_"]:hover [class*="memberInner_"] {
+  border: 1px solid rgba(176, 38, 255, 0.55) !important;
+  box-shadow: 0 0 10px rgba(176, 38, 255, 0.35) !important;
+  border-radius: 6px !important;
+}
+
+/* 4. Barra dei messaggi: bordo sottile normale, glow viola intenso solo quando ci clicchi dentro */
 [class*="channelTextArea_"] {
-  border: 1.5px solid rgba(176, 38, 255, 0.7) !important;
-  box-shadow: 0 0 15px rgba(176, 38, 255, 0.5), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
+  border: 1px solid rgba(176, 38, 255, 0.3) !important;
+  box-shadow: none !important;
   transition: all 0.2s ease !important;
 }
 [class*="channelTextArea_"]:focus-within {
-  border-color: #d566ff !important;
-  box-shadow: 0 0 25px rgba(176, 38, 255, 0.9), inset 0 0 12px rgba(176, 38, 255, 0.4) !important;
+  border: 1.5px solid #b026ff !important;
+  box-shadow: 0 0 16px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.2) !important;
 }
 
-/* 2. Canale / DM attivo e selezionato */
-[class*="modeSelected_"] [class*="link_"],
-[class*="interactiveSelected_"] {
-  box-shadow: 0 0 16px rgba(176, 38, 255, 0.75) !important;
-  filter: drop-shadow(0 0 6px rgba(176, 38, 255, 0.6)) !important;
-}
-
-/* 3. Bordo luminoso sul pannello canali e lista server */
-[class*="sidebarList_"] {
-  border-top: 1.5px solid rgba(176, 38, 255, 0.6) !important;
-  border-left: 1.5px solid rgba(176, 38, 255, 0.6) !important;
-  box-shadow: inset 2px 2px 15px rgba(176, 38, 255, 0.25) !important;
-}
-
-/* 4. Barra di ricerca in alto e nei DM */
+/* 5. Barra di ricerca: bordo neon solo quando ci clicchi dentro */
 [class*="searchBar_"],
 [class*="searchBarComponent_"] {
-  border: 1px solid rgba(176, 38, 255, 0.6) !important;
-  box-shadow: 0 0 12px rgba(176, 38, 255, 0.4) !important;
+  border: 1px solid rgba(176, 38, 255, 0.25) !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+}
+[class*="searchBar_"]:focus-within,
+[class*="searchBarComponent_"]:focus-within {
+  border: 1.5px solid #b026ff !important;
+  box-shadow: 0 0 14px rgba(176, 38, 255, 0.65) !important;
 }
 
-/* 5. Finestre popup, menu a tendina e modali */
-[class*="menu_"],
-[class*="messagesPopoutWrap_"],
-[class*="contentWrapper_"][class*="emojiPicker"],
-[class*="outer_"][class*="user-profile"] {
-  border: 1.5px solid rgba(176, 38, 255, 0.75) !important;
-  box-shadow: 0 0 25px rgba(176, 38, 255, 0.55) !important;
-}
-
-/* 6. Pannello profilo laterale destro (es. "THE WORLD") */
+/* 6. Pannello profilo laterale destro nero uniforme */
 [class*="user-profile-sidebar"] {
   --profile-gradient-primary-color: #05030a !important;
   --profile-gradient-secondary-color: #05030a !important;
-  border-left: 1.5px solid rgba(176, 38, 255, 0.6) !important;
-  box-shadow: inset 3px 0 15px rgba(176, 38, 255, 0.2) !important;
 }
 
+/* 7. Tasto Home (e icone server selezionate) con solo bordo viola neon */
+[class*="wrapper_"][class*="selected_"] [class*="childWrapper_"],
+[class*="wrapper_"]:hover [class*="childWrapper_"] {
+  background-color: rgba(176, 38, 255, 0.08) !important;
+  border: 1.5px solid #b026ff !important;
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
+  border-radius: 14px !important;
+}
+
+/* Mantiene il logo Discord bianco/lilla luminoso dentro al tasto Home */
+[class*="childWrapper_"] svg {
+  color: #ffffff !important;
+  filter: drop-shadow(0 0 4px rgba(176, 38, 255, 0.8)) !important;
+}
