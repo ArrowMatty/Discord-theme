@@ -6,123 +6,68 @@
  */
 
 /* =========================================
-   1. SETTINGS - VIOLA NEON E NERO (STESSO STILE)
+   SETTINGS FINALI: NERO + BORDI VIOLA NEON + HOME
    ========================================= */
 :root,
 .theme-dark,
 .theme-darker,
-.theme-midnight,
-.visual-refresh {
-  /* ACCENT COLORS - Viola Neon elettrico */
+.theme-midnight {
   --main-color: #b026ff !important;
   --hover-color: #8a00e6 !important;
-  --brand-experiment: #b026ff !important;
-  --brand-experiment-500: #b026ff !important;
-  --brand-experiment-560: #8a00e6 !important;
-  --brand-500: #b026ff !important;
-  --brand-560: #8a00e6 !important;
-  --text-link: #d566ff !important;
-  --focus-primary: #b026ff !important;
+  --hsl-main-color: #b026ff !important;
+  --hsl-hover-color: #8a00e6 !important;
+  --success-color: #00ff88 !important;
+  --danger-color: #ff1e56 !important;
 
-  /* STATUS COLORS */
   --online-color: #00ff88 !important;
   --idle-color: #ffb800 !important;
   --dnd-color: #ff1e56 !important;
   --streaming-color: #b026ff !important;
   --offline-color: #555560 !important;
 
-  /* SFONDI NERO ASSOLUTO (Senza ClearVision) */
-  --background-primary: #020105 !important;
-  --background-secondary: #010103 !important;
-  --background-secondary-alt: #000000 !important;
-  --background-tertiary: #000000 !important;
-  --background-floating: #040308 !important;
-  --channeltextarea-background: #06040c !important;
-  --home-background: #020105 !important;
+  --background-shading-percent: 100% !important;
+  --background-image: none !important;
+  --user-popout-image: none !important;
+  --user-modal-image: none !important;
+  --home-icon: none !important;
 
-  /* Nuove variabili Discord Visual Refresh */
-  --bg-base-primary: #020105 !important;
-  --bg-base-secondary: #010103 !important;
-  --bg-base-tertiary: #000000 !important;
-  --bg-surface-overlay: #040308 !important;
-  --bg-surface-raised: #040308 !important;
-  --background-surface-high: #040308 !important;
-  --background-surface-higher: #06040c !important;
-  --background-surface-highest: #080510 !important;
-  --background-base-low: #010103 !important;
-  --background-base-lower: #000000 !important;
-  --background-base-lowest: #000000 !important;
+  --channel-normal: #d0d0d8 !important;
+  --channel-muted: #5a5a66 !important;
+  --channel-hover: #ffffff !important;
+  --channel-selected: #ffffff !important;
+  --channel-selected-bg: transparent !important;
+  --channel-unread: #d566ff !important;
+  --channel-unread-hover: #b026ff !important;
+  --focus-color: #b026ff !important;
 
-  /* Rimuove i veli grigi sopra chat e liste */
-  --bg-overlay-app-frame: #000000 !important;
-  --bg-overlay-1: transparent !important;
-  --bg-overlay-2: transparent !important;
-  --bg-overlay-3: transparent !important;
-  --bg-overlay-4: transparent !important;
-  --bg-overlay-5: transparent !important;
-  --bg-overlay-6: transparent !important;
-  --bg-overlay-chat: #020105 !important;
-  --bg-overlay-home: #020105 !important;
-  --bg-overlay-home-card: #05040a !important;
-  --card-primary-bg: #05040a !important;
-  --background-mod-subtle: rgba(176, 38, 255, 0.06) !important;
-  --background-mod-normal: rgba(176, 38, 255, 0.1) !important;
-  --background-mod-strong: rgba(176, 38, 255, 0.16) !important;
-
-  /* TESTI */
-  --channels-default: #d0d0d8 !important;
-  --interactive-normal: #d0d0d8 !important;
-  --interactive-hover: #ffffff !important;
-  --interactive-active: #ffffff !important;
-  --interactive-muted: #5a5a66 !important;
-  --header-primary: #f6f6fa !important;
-  --header-secondary: #8c8c9c !important;
+  --background-shading: rgba(0, 0, 0, 0.98) !important;
+  --hsl-background-shading: rgba(0, 0, 0, 0.98) !important;
+  --card-shading: rgba(6, 4, 12, 0.85) !important;
+  --hsl-card-shading: rgba(6, 4, 12, 0.85) !important;
+  --popout-shading: rgba(4, 3, 8, 0.98) !important;
+  --hsl-popout-shading: rgba(4, 3, 8, 0.98) !important;
+  --modal-shading: rgba(4, 3, 8, 0.96) !important;
+  --hsl-modal-shading: rgba(4, 3, 8, 0.96) !important;
+  --input-shading: rgba(176, 38, 255, 0.14) !important;
+  --hsl-input-shading: rgba(176, 38, 255, 0.14) !important;
+  --normal-text: #f6f6fa !important;
+  --muted-text: #787888 !important;
 }
 
-/* =========================================
-   2. AZZERA OGNI SFONDO GRIGIO RESIDUO
-   ========================================= */
-html, body, #app-mount,
-[class*="app_"],
-[class*="bg_"],
-[class*="layers_"],
-[class*="layer_"],
-[class*="base_"],
-[class*="content_"],
-[class*="chat_"],
-[class*="chatContent_"],
-[class*="scroller_"],
-[class*="peopleColumn_"],
-[class*="nowPlayingColumn_"],
-[class*="members_"],
-[class*="membersWrap_"],
-[class*="standardSidebarView_"],
-[class*="sidebarRegion_"],
-[class*="contentRegion_"],
-[class*="tabBody_"],
-[class*="container_"]:not([class*="searchBar"]):not([class*="channelTextArea"]) {
-  background-color: #020105 !important;
-  background-image: none !important;
+/* Solo bordo viola neon su selezione e hover */
+[class*="modeSelected_"] [class*="link_"]::before,
+[class*="interactiveSelected_"]::before,
+[class*="themed_"][class*="selected_"],
+[class*="item_"][class*="active_"] {
+  background: rgba(176, 38, 255, 0.08) !important;
+  animation: none !important;
 }
 
-/* Barra server, canali e pannello utente ancora più neri */
-[class*="guilds_"],
-[class*="sidebar_"],
-[class*="sidebarList_"],
-[class*="privateChannels_"],
-[class*="panels_"],
-[class*="panel_"] {
-  background-color: #000000 !important;
-}
-
-/* =========================================
-   3. SOLO BORDO VIOLA NEON SU SELEZIONE, HOVER E HOME
-   ========================================= */
 [class*="modeSelected_"] [class*="link_"],
 [class*="interactiveSelected_"],
 [class*="themed_"][class*="selected_"],
 [class*="item_"][class*="active_"] {
-  background: rgba(176, 38, 255, 0.1) !important;
+  background: rgba(176, 38, 255, 0.08) !important;
   border: 1.5px solid #b026ff !important;
   box-shadow: 0 0 12px rgba(176, 38, 255, 0.65), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
   border-radius: 6px !important;
@@ -132,30 +77,25 @@ html, body, #app-mount,
 [class*="interactive_"]:hover,
 [class*="peopleListItem_"]:hover,
 [class*="member_"]:hover [class*="memberInner_"] {
-  background: rgba(176, 38, 255, 0.05) !important;
   border: 1px solid rgba(176, 38, 255, 0.55) !important;
   box-shadow: 0 0 10px rgba(176, 38, 255, 0.35) !important;
   border-radius: 6px !important;
 }
 
-/* Barra dei messaggi */
+/* Barra messaggi e ricerca */
 [class*="channelTextArea_"] {
-  background: #06040c !important;
-  border: 1px solid rgba(176, 38, 255, 0.35) !important;
-  border-radius: 8px !important;
-  transition: all 0.2s ease !important;
+  border: 1px solid rgba(176, 38, 255, 0.3) !important;
+  box-shadow: none !important;
 }
 [class*="channelTextArea_"]:focus-within {
   border: 1.5px solid #b026ff !important;
   box-shadow: 0 0 16px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.2) !important;
 }
 
-/* Barra di ricerca */
 [class*="searchBar_"],
 [class*="searchBarComponent_"] {
-  background: #06040c !important;
-  border: 1px solid rgba(176, 38, 255, 0.3) !important;
-  transition: all 0.2s ease !important;
+  border: 1px solid rgba(176, 38, 255, 0.25) !important;
+  box-shadow: none !important;
 }
 [class*="searchBar_"]:focus-within,
 [class*="searchBarComponent_"]:focus-within {
@@ -163,73 +103,27 @@ html, body, #app-mount,
   box-shadow: 0 0 14px rgba(176, 38, 255, 0.65) !important;
 }
 
-/* Tasto Home (mantiene il logo Discord nativo + bordo viola neon) */
+/* Tasto Home: bordo viola neon + riattiva logo Discord nativo */
 [class*="wrapper_"][class*="selected_"] [class*="childWrapper_"],
 [class*="wrapper_"]:hover [class*="childWrapper_"] {
-  background-color: rgba(176, 38, 255, 0.1) !important;
+  background-color: rgba(176, 38, 255, 0.08) !important;
   border: 1.5px solid #b026ff !important;
   box-shadow: 0 0 12px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
+  border-radius: 14px !important;
 }
 
-/* Pannello profilo laterale destro nero uniforme */
+[class*="childWrapper_"] > svg {
+  background: none !important;
+}
+[class*="childWrapper_"] path {
+  display: block !important;
+  fill: #ffffff !important;
+  filter: drop-shadow(0 0 5px rgba(176, 38, 255, 0.9)) !important;
+}
+
+/* Profilo laterale destro nero */
 [class*="user-profile-sidebar"] {
   --profile-gradient-primary-color: #020105 !important;
   --profile-gradient-secondary-color: #020105 !important;
 }
 
-/* =========================================
-   4. LINEE VIOLA NEON AI LATI DELLE CATEGORIE
-   ========================================= */
-[class*="containerDefault_"] [class*="name_"],
-[class*="membersGroup_"],
-[class*="privateChannelsHeaderContainer_"] [class*="headerText_"] {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  color: #b026ff !important;
-  font-weight: 700 !important;
-}
-
-[class*="containerDefault_"] [class*="name_"]::before,
-[class*="membersGroup_"]::before,
-[class*="privateChannelsHeaderContainer_"] [class*="headerText_"]::before {
-  content: "" !important;
-  height: 2px !important;
-  flex-grow: 1 !important;
-  background: linear-gradient(to left, #b026ff 50%, transparent) !important;
-  margin-right: 6px !important;
-}
-
-[class*="containerDefault_"] [class*="name_"]::after,
-[class*="membersGroup_"]::after,
-[class*="privateChannelsHeaderContainer_"] [class*="headerText_"]::after {
-  content: "" !important;
-  height: 2px !important;
-  flex-grow: 1 !important;
-  background: linear-gradient(to right, #b026ff 50%, transparent) !important;
-  margin-left: 6px !important;
-}
-
-/* =========================================
-   5. SCROLLBAR E DETTAGLI VIOLA NEON
-   ========================================= */
-::-webkit-scrollbar-thumb {
-  background-color: #b026ff !important;
-  border-radius: 8px !important;
-}
-::-webkit-scrollbar-track {
-  background: transparent !important;
-}
-
-[class*="isUnread_"] {
-  border-color: #b026ff !important;
-}
-[class*="unreadPill_"] {
-  background-color: #b026ff !important;
-}
-[class*="mentioned_"] {
-  background: rgba(176, 38, 255, 0.1) !important;
-}
-[class*="mentioned_"]::before {
-  background-color: #b026ff !important;
-}
