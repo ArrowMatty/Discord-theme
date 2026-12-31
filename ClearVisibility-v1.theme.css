@@ -6,105 +6,85 @@
  */
 
 /* IMPORT CSS */
-@import url("https://raw.githubusercontent.com/ArrowMatty/Discord-theme/main/main.css");
-@import url("https://raw.githubusercontent.com/ArrowMatty/Discord-theme/main/betterdiscord.css");
+@import url("https://clearvision.github.io/ClearVision-v7/main.css");
+@import url("https://clearvision.github.io/ClearVision-v7/betterdiscord.css");
 
-
-/* SETTINGS */
-:root {
+/* SETTINGS - VIOLA NEON E NERO */
+:root,
+.theme-dark,
+.theme-darker,
+.theme-midnight {
   /* ACCENT COLORS - Viola Neon elettrico */
   --main-color: #b026ff !important;
   --hover-color: #8a00e6 !important;
   --hsl-main-color: #b026ff !important;
   --hsl-hover-color: #8a00e6 !important;
-  --success-color: #00ff88;
-  --danger-color: #ff1e56;
+  --success-color: #00ff88 !important;
+  --danger-color: #ff1e56 !important;
 
   /* STATUS COLORS */
-  --online-color: #00ff88;
-  --idle-color: #ffb800;
-  --dnd-color: #ff1e56;
-  --streaming-color: #b026ff;
-  --offline-color: #555560;
+  --online-color: #00ff88 !important;
+  --idle-color: #ffb800 !important;
+  --dnd-color: #ff1e56 !important;
+  --streaming-color: #b026ff !important;
+  --offline-color: #555560 !important;
 
-  /* APP BACKGROUND - Nero profondo con riflessi viola neon */
-  --background-shading-percent: 100%;
-  --background-image: none;
-  --background-position: center;
-  --background-size: cover;
-  --background-attachment: fixed;
-  --background-filter: brightness(0.3) contrast(1.3) saturate(1.8);
+  /* APP BACKGROUND - Nero profondo senza immagine */
+  --background-shading-percent: 100% !important;
+  --background-image: none !important;
+  --background-position: center !important;
+  --background-size: cover !important;
+  --background-attachment: fixed !important;
+  --background-filter: none !important;
 
   /* USER POPOUT & MODAL BACKGROUND */
-  --user-popout-image: var(--background-image);
-  --user-popout-position: var(--background-position);
-  --user-popout-size: var(--background-size);
-  --user-popout-attachment: var(--background-attachment);
-  --user-popout-filter: var(--background-filter);
-  --user-modal-image: var(--background-image);
-  --user-modal-position: var(--background-position);
-  --user-modal-size: var(--background-size);
-  --user-modal-attachment: var(--background-attachment);
-  --user-modal-filter: var(--background-filter);
+  --user-popout-image: none !important;
+  --user-modal-image: none !important;
 
   /* HOME ICON */
-  --home-icon: none;
-  --home-size: cover;
-
-  /* FONTS */
-  --main-font: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --code-font: Consolas, "gg mono", "Liberation Mono", Menlo, Courier, monospace;
+  --home-icon: none !important;
 
   /* CHANNEL COLORS */
-  --channel-normal: #d0d0d8;
-  --channel-muted: #5a5a66;
-  --channel-hover: #ffffff;
-  --channel-selected: #ffffff;
-  --channel-selected-bg: var(--main-color);
-  --channel-unread: #d566ff;
-  --channel-unread-hover: var(--main-color);
+  --channel-normal: #d0d0d8 !important;
+  --channel-muted: #5a5a66 !important;
+  --channel-hover: #ffffff !important;
+  --channel-selected: #ffffff !important;
+  --channel-selected-bg: #b026ff !important;
+  --channel-unread: #d566ff !important;
+  --channel-unread-hover: #b026ff !important;
 
   /* ACCESSIBILITY */
-  --focus-color: var(--main-color);
+  --focus-color: #b026ff !important;
 }
 
-/* THEME SPECIFIC SHADING - Nero assoluto con riflesso viola */
-:is(.theme-light, .theme-dark .theme-light) {
-  --background-shading: rgba(252, 252, 252, 0.3);
-  --card-shading: rgba(252, 252, 252, 0.3);
-  --popout-shading: rgba(252, 252, 252, 0.7);
-  --modal-shading: rgba(252, 252, 252, 0.5);
-  --input-shading: rgba(0, 0, 0, 0.3);
-  --normal-text: #36363c;
-  --muted-text: #75757e;
-}
-
+/* SHADING NERO ASSOLUTO */
 :is(.theme-dark, .theme-light .theme-dark) {
-  --background-shading: rgba(4, 3, 8, 0.88);
-  --card-shading: rgba(10, 8, 18, 0.65);
-  --popout-shading: rgba(4, 3, 8, 0.94);
-  --modal-shading: rgba(4, 3, 8, 0.9);
-  --input-shading: rgba(176, 38, 255, 0.14);
-  --normal-text: #f2f2f7;
-  --muted-text: #8c8c9c;
+  --background-shading: rgba(4, 3, 8, 0.92) !important;
+  --card-shading: rgba(10, 8, 18, 0.75) !important;
+  --popout-shading: rgba(4, 3, 8, 0.96) !important;
+  --modal-shading: rgba(4, 3, 8, 0.94) !important;
+  --input-shading: rgba(176, 38, 255, 0.14) !important;
+  --normal-text: #f2f2f7 !important;
+  --muted-text: #8c8c9c !important;
 }
 
 :is(.theme-darker, .theme-light .theme-darker) {
-  --background-shading: rgba(2, 2, 5, 0.92);
-  --card-shading: rgba(8, 6, 14, 0.72);
-  --popout-shading: rgba(2, 2, 5, 0.96);
-  --modal-shading: rgba(2, 2, 5, 0.94);
-  --input-shading: rgba(176, 38, 255, 0.14);
-  --normal-text: #f6f6fa;
-  --muted-text: #828292;
+  --background-shading: rgba(2, 2, 5, 0.95) !important;
+  --card-shading: rgba(8, 6, 14, 0.8) !important;
+  --popout-shading: rgba(2, 2, 5, 0.98) !important;
+  --modal-shading: rgba(2, 2, 5, 0.96) !important;
+  --input-shading: rgba(176, 38, 255, 0.14) !important;
+  --normal-text: #f6f6fa !important;
+  --muted-text: #828292 !important;
 }
 
 :is(.theme-midnight, .theme-light .theme-midnight) {
-  --background-shading: rgba(0, 0, 0, 0.96);
-  --card-shading: rgba(5, 4, 10, 0.82);
-  --popout-shading: rgba(0, 0, 0, 0.98);
-  --modal-shading: rgba(0, 0, 0, 0.96);
-  --input-shading: rgba(176, 38, 255, 0.14);
-  --normal-text: #f6f6fa;
-  --muted-text: #787888;
+  --background-shading: rgba(0, 0, 0, 0.98) !important;
+  --card-shading: rgba(5, 4, 10, 0.85) !important;
+  --popout-shading: rgba(0, 0, 0, 0.99) !important;
+  --modal-shading: rgba(0, 0, 0, 0.98) !important;
+  --input-shading: rgba(176, 38, 255, 0.14) !important;
+  --normal-text: #f6f6fa !important;
+  --muted-text: #787888 !important;
 }
+
