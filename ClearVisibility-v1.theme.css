@@ -213,8 +213,11 @@
 }
 
 /* 4. Riattiva il logo Discord originale dentro al tasto Home */
+/* 4. Riattiva il logo Discord originale dentro al tasto Home */
 [class*="childWrapper_"] > svg {
   background: none !important;
+  width: 26px !important;
+  height: 26px !important;
 }
 [class*="childWrapper_"] path {
   display: block !important;
