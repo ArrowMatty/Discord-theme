@@ -1,131 +1,79 @@
 /**
  * @name ClearVisibility v1 for BetterDiscord
  * @author ArrowMatty
- * @version 7.0.1
- * @description Highly customizable theme for BetterDiscord.
+ * @version 1.0.0
+ * @description Tema Viola Neon su Nero puro, 100% autonomo senza dipendenze esterne.
  */
 
-/* IMPORT CSS */
-@import url("https://clearvision.github.io/ClearVision-v7/main.css");
-@import url("https://clearvision.github.io/ClearVision-v7/betterdiscord.css");
-
-/* SETTINGS - VIOLA NEON E NERO */
+/* =========================================
+   1. COLORI BASE: NERO ASSOLUTO + VIOLA NEON
+   ========================================= */
 :root,
 .theme-dark,
 .theme-darker,
-.theme-midnight {
-  /* ACCENT COLORS - Viola Neon elettrico */
-  --main-color: #b026ff !important;
-  --hover-color: #8a00e6 !important;
-  --hsl-main-color: #b026ff !important;
-  --hsl-hover-color: #8a00e6 !important;
-  --success-color: #00ff88 !important;
-  --danger-color: #ff1e56 !important;
+.theme-midnight,
+.visual-refresh {
+  /* Sfondi principali neri */
+  --bg-overlay-app-frame: #000000 !important;
+  --background-primary: #05030a !important;
+  --background-secondary: #030206 !important;
+  --background-secondary-alt: #020104 !important;
+  --background-tertiary: #000000 !important;
+  --background-floating: #070410 !important;
+  --background-mobile-primary: #05030a !important;
+  --background-mobile-secondary: #030206 !important;
+  --channeltextarea-background: #090612 !important;
+  --home-background: #05030a !important;
 
-  /* STATUS COLORS */
-  --online-color: #00ff88 !important;
-  --idle-color: #ffb800 !important;
-  --dnd-color: #ff1e56 !important;
-  --streaming-color: #b026ff !important;
-  --offline-color: #555560 !important;
+  /* Colori accento Viola Neon */
+  --brand-experiment: #b026ff !important;
+  --brand-experiment-500: #b026ff !important;
+  --brand-experiment-560: #8a00e6 !important;
+  --brand-500: #b026ff !important;
+  --brand-560: #8a00e6 !important;
+  --text-link: #d566ff !important;
+  --focus-primary: #b026ff !important;
 
-  /* APP BACKGROUND - Nero profondo senza immagine */
-  --background-shading-percent: 100% !important;
-  --background-image: none !important;
-  --background-position: center !important;
-  --background-size: cover !important;
-  --background-attachment: fixed !important;
-  --background-filter: none !important;
-
-  /* USER POPOUT & MODAL BACKGROUND */
-  --user-popout-image: none !important;
-  --user-modal-image: none !important;
-
-  /* HOME ICON */
-   --home-icon: url("https://clearvision.github.io/icons/discord.svg") !important;
-  --home-size: 70% !important;
-
-  /* CHANNEL COLORS */
-  --channel-normal: #d0d0d8 !important;
-  --channel-muted: #5a5a66 !important;
-  --channel-hover: #ffffff !important;
-  --channel-selected: #ffffff !important;
-  --channel-selected-bg: #b026ff !important;
-  --channel-unread: #d566ff !important;
-  --channel-unread-hover: #b026ff !important;
-
-  /* ACCESSIBILITY */
-  --focus-color: #b026ff !important;
+  /* Testi e canali */
+  --channels-default: #c8c8d4 !important;
+  --interactive-normal: #c8c8d4 !important;
+  --interactive-hover: #ffffff !important;
+  --interactive-active: #ffffff !important;
+  --interactive-muted: #555560 !important;
+  --header-primary: #ffffff !important;
+  --header-secondary: #a0a0b0 !important;
 }
 
-/* SHADING NERO ASSOLUTO */
-:is(.theme-dark, .theme-light .theme-dark) {
-  --background-shading: rgba(4, 3, 8, 0.92) !important;
-  --card-shading: rgba(10, 8, 18, 0.75) !important;
-  --popout-shading: rgba(4, 3, 8, 0.96) !important;
-  --modal-shading: rgba(4, 3, 8, 0.94) !important;
-  --input-shading: rgba(176, 38, 255, 0.14) !important;
-  --normal-text: #f2f2f7 !important;
-  --muted-text: #8c8c9c !important;
-}
-
-:is(.theme-darker, .theme-light .theme-darker) {
-  --background-shading: rgba(2, 2, 5, 0.95) !important;
-  --card-shading: rgba(8, 6, 14, 0.8) !important;
-  --popout-shading: rgba(2, 2, 5, 0.98) !important;
-  --modal-shading: rgba(2, 2, 5, 0.96) !important;
-  --input-shading: rgba(176, 38, 255, 0.14) !important;
-  --normal-text: #f6f6fa !important;
-  --muted-text: #828292 !important;
-}
-
-:is(.theme-midnight, .theme-light .theme-midnight) {
-  --background-shading: rgba(0, 0, 0, 0.98) !important;
-  --card-shading: rgba(5, 4, 10, 0.85) !important;
-  --popout-shading: rgba(0, 0, 0, 0.99) !important;
-  --modal-shading: rgba(0, 0, 0, 0.98) !important;
-  --input-shading: rgba(176, 38, 255, 0.14) !important;
-  --normal-text: #f6f6fa !important;
-  --muted-text: #787888 !important;
-}
 /* =========================================
-   SOLO BORDO VIOLA NEON SU SELEZIONE, HOVER E HOME
+   2. SOLO BORDO VIOLA NEON SU SELEZIONE E HOVER
    ========================================= */
-
-/* 1. Rimuovi lo sfondo pieno dai canali, DM e schede selezionate */
-[class*="modeSelected_"] [class*="link_"]::before,
-[class*="interactiveSelected_"]::before,
-[class*="themed_"][class*="selected_"],
-[class*="item_"][class*="active_"] {
-  background: rgba(176, 38, 255, 0.08) !important;
-  animation: none !important;
-}
-
-/* 2. Applica SOLO il bordo viola neon luminoso sugli elementi attivi/selezionati */
 [class*="modeSelected_"] [class*="link_"],
 [class*="interactiveSelected_"],
 [class*="themed_"][class*="selected_"],
 [class*="item_"][class*="active_"] {
-  background: rgba(176, 38, 255, 0.08) !important;
+  background: rgba(176, 38, 255, 0.1) !important;
   border: 1.5px solid #b026ff !important;
   box-shadow: 0 0 12px rgba(176, 38, 255, 0.65), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
   border-radius: 6px !important;
 }
 
-/* 3. Bordo viola neon leggero anche quando passi il mouse (hover) */
 [class*="wrapper_"][class*="link_"]:hover,
 [class*="interactive_"]:hover,
 [class*="peopleListItem_"]:hover,
 [class*="member_"]:hover [class*="memberInner_"] {
+  background: rgba(176, 38, 255, 0.05) !important;
   border: 1px solid rgba(176, 38, 255, 0.55) !important;
   box-shadow: 0 0 10px rgba(176, 38, 255, 0.35) !important;
   border-radius: 6px !important;
 }
 
-/* 4. Barra dei messaggi: bordo sottile normale, glow viola intenso solo quando ci clicchi dentro */
+/* =========================================
+   3. BARRA MESSAGGI, RICERCA E TASTO HOME
+   ========================================= */
 [class*="channelTextArea_"] {
-  border: 1px solid rgba(176, 38, 255, 0.3) !important;
-  box-shadow: none !important;
+  background: #080510 !important;
+  border: 1px solid rgba(176, 38, 255, 0.35) !important;
+  border-radius: 8px !important;
   transition: all 0.2s ease !important;
 }
 [class*="channelTextArea_"]:focus-within {
@@ -133,11 +81,10 @@
   box-shadow: 0 0 16px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.2) !important;
 }
 
-/* 5. Barra di ricerca: bordo neon solo quando ci clicchi dentro */
 [class*="searchBar_"],
 [class*="searchBarComponent_"] {
-  border: 1px solid rgba(176, 38, 255, 0.25) !important;
-  box-shadow: none !important;
+  background: #080510 !important;
+  border: 1px solid rgba(176, 38, 255, 0.3) !important;
   transition: all 0.2s ease !important;
 }
 [class*="searchBar_"]:focus-within,
@@ -146,31 +93,73 @@
   box-shadow: 0 0 14px rgba(176, 38, 255, 0.65) !important;
 }
 
-/* 6. Pannello profilo laterale destro nero uniforme */
+/* Tasto Home (mantiene il logo Discord nativo e aggiunge solo il bordo neon) */
+[class*="wrapper_"][class*="selected_"] [class*="childWrapper_"],
+[class*="wrapper_"]:hover [class*="childWrapper_"] {
+  background-color: rgba(176, 38, 255, 0.1) !important;
+  border: 1.5px solid #b026ff !important;
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
+}
+
+/* Pannello profilo laterale destro nero uniforme */
 [class*="user-profile-sidebar"] {
   --profile-gradient-primary-color: #05030a !important;
   --profile-gradient-secondary-color: #05030a !important;
 }
 
-/* 7. Tasto Home con logo Discord nativo e solo bordo viola neon */
-[class*="wrapper_"][class*="selected_"] [class*="childWrapper_"],
-[class*="wrapper_"]:hover [class*="childWrapper_"] {
-  background-color: rgba(176, 38, 255, 0.08) !important;
-  border: 1.5px solid #b026ff !important;
-  box-shadow: 0 0 12px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
-  border-radius: 14px !important;
+/* =========================================
+   4. LINEE VIOLA NEON AI LATI DELLE CATEGORIE
+   ========================================= */
+[class*="containerDefault_"] [class*="name_"],
+[class*="membersGroup_"],
+[class*="privateChannelsHeaderContainer_"] [class*="headerText_"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #b026ff !important;
+  font-weight: 700 !important;
 }
 
-/* Riattiva il logo originale di Discord e rimuove il link rotto */
-[class*="childWrapper_"] > svg {
-  background: none !important;
-  width: 28px !important;
-  height: 28px !important;
+[class*="containerDefault_"] [class*="name_"]::before,
+[class*="membersGroup_"]::before,
+[class*="privateChannelsHeaderContainer_"] [class*="headerText_"]::before {
+  content: "" !important;
+  height: 2px !important;
+  flex-grow: 1 !important;
+  background: linear-gradient(to left, #b026ff 50%, transparent) !important;
+  margin-right: 6px !important;
 }
 
-[class*="childWrapper_"] path {
-  display: block !important;
-  fill: #ffffff !important;
-  filter: drop-shadow(0 0 5px rgba(176, 38, 255, 0.9)) !important;
+[class*="containerDefault_"] [class*="name_"]::after,
+[class*="membersGroup_"]::after,
+[class*="privateChannelsHeaderContainer_"] [class*="headerText_"]::after {
+  content: "" !important;
+  height: 2px !important;
+  flex-grow: 1 !important;
+  background: linear-gradient(to right, #b026ff 50%, transparent) !important;
+  margin-left: 6px !important;
 }
 
+/* =========================================
+   5. SCROLLBAR E DETTAGLI VIOLA NEON
+   ========================================= */
+::-webkit-scrollbar-thumb {
+  background-color: #b026ff !important;
+  border-radius: 8px !important;
+}
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+[class*="isUnread_"] {
+  border-color: #b026ff !important;
+}
+[class*="unreadPill_"] {
+  background-color: #b026ff !important;
+}
+[class*="mentioned_"] {
+  background: rgba(176, 38, 255, 0.1) !important;
+}
+[class*="mentioned_"]::before {
+  background-color: #b026ff !important;
+}
