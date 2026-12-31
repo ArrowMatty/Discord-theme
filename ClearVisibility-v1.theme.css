@@ -1,17 +1,20 @@
 /**
  * @name ClearVisibility v1 for BetterDiscord
  * @author ArrowMatty
- * @version 1.0.0
- * @description Tema Viola Neon su Nero puro, 100% autonomo senza file esterni.
+ * @version 7.0.1
+ * @description Highly customizable theme for BetterDiscord.
  */
 
-/* =========================================
-   SETTINGS FINALI: NERO + BORDI VIOLA NEON + HOME
-   ========================================= */
+/* IMPORT CSS */
+@import url("https://clearvision.github.io/ClearVision-v7/main.css");
+@import url("https://clearvision.github.io/ClearVision-v7/betterdiscord.css");
+
+/* SETTINGS - VIOLA NEON E NERO */
 :root,
 .theme-dark,
 .theme-darker,
 .theme-midnight {
+  /* ACCENT COLORS - Viola Neon elettrico */
   --main-color: #b026ff !important;
   --hover-color: #8a00e6 !important;
   --hsl-main-color: #b026ff !important;
@@ -19,111 +22,68 @@
   --success-color: #00ff88 !important;
   --danger-color: #ff1e56 !important;
 
+  /* STATUS COLORS */
   --online-color: #00ff88 !important;
   --idle-color: #ffb800 !important;
   --dnd-color: #ff1e56 !important;
   --streaming-color: #b026ff !important;
   --offline-color: #555560 !important;
 
+  /* APP BACKGROUND - Nero profondo senza immagine */
   --background-shading-percent: 100% !important;
   --background-image: none !important;
+  --background-position: center !important;
+  --background-size: cover !important;
+  --background-attachment: fixed !important;
+  --background-filter: none !important;
+
+  /* USER POPOUT & MODAL BACKGROUND */
   --user-popout-image: none !important;
   --user-modal-image: none !important;
+
+  /* HOME ICON */
   --home-icon: none !important;
 
+  /* CHANNEL COLORS */
   --channel-normal: #d0d0d8 !important;
   --channel-muted: #5a5a66 !important;
   --channel-hover: #ffffff !important;
   --channel-selected: #ffffff !important;
-  --channel-selected-bg: transparent !important;
+  --channel-selected-bg: #b026ff !important;
   --channel-unread: #d566ff !important;
   --channel-unread-hover: #b026ff !important;
-  --focus-color: #b026ff !important;
 
-  --background-shading: rgba(0, 0, 0, 0.98) !important;
-  --hsl-background-shading: rgba(0, 0, 0, 0.98) !important;
-  --card-shading: rgba(6, 4, 12, 0.85) !important;
-  --hsl-card-shading: rgba(6, 4, 12, 0.85) !important;
-  --popout-shading: rgba(4, 3, 8, 0.98) !important;
-  --hsl-popout-shading: rgba(4, 3, 8, 0.98) !important;
-  --modal-shading: rgba(4, 3, 8, 0.96) !important;
-  --hsl-modal-shading: rgba(4, 3, 8, 0.96) !important;
+  /* ACCESSIBILITY */
+  --focus-color: #b026ff !important;
+}
+
+/* SHADING NERO ASSOLUTO */
+:is(.theme-dark, .theme-light .theme-dark) {
+  --background-shading: rgba(4, 3, 8, 0.92) !important;
+  --card-shading: rgba(10, 8, 18, 0.75) !important;
+  --popout-shading: rgba(4, 3, 8, 0.96) !important;
+  --modal-shading: rgba(4, 3, 8, 0.94) !important;
   --input-shading: rgba(176, 38, 255, 0.14) !important;
-  --hsl-input-shading: rgba(176, 38, 255, 0.14) !important;
+  --normal-text: #f2f2f7 !important;
+  --muted-text: #8c8c9c !important;
+}
+
+:is(.theme-darker, .theme-light .theme-darker) {
+  --background-shading: rgba(2, 2, 5, 0.95) !important;
+  --card-shading: rgba(8, 6, 14, 0.8) !important;
+  --popout-shading: rgba(2, 2, 5, 0.98) !important;
+  --modal-shading: rgba(2, 2, 5, 0.96) !important;
+  --input-shading: rgba(176, 38, 255, 0.14) !important;
+  --normal-text: #f6f6fa !important;
+  --muted-text: #828292 !important;
+}
+
+:is(.theme-midnight, .theme-light .theme-midnight) {
+  --background-shading: rgba(0, 0, 0, 0.98) !important;
+  --card-shading: rgba(5, 4, 10, 0.85) !important;
+  --popout-shading: rgba(0, 0, 0, 0.99) !important;
+  --modal-shading: rgba(0, 0, 0, 0.98) !important;
+  --input-shading: rgba(176, 38, 255, 0.14) !important;
   --normal-text: #f6f6fa !important;
   --muted-text: #787888 !important;
 }
-
-/* Solo bordo viola neon su selezione e hover */
-[class*="modeSelected_"] [class*="link_"]::before,
-[class*="interactiveSelected_"]::before,
-[class*="themed_"][class*="selected_"],
-[class*="item_"][class*="active_"] {
-  background: rgba(176, 38, 255, 0.08) !important;
-  animation: none !important;
-}
-
-[class*="modeSelected_"] [class*="link_"],
-[class*="interactiveSelected_"],
-[class*="themed_"][class*="selected_"],
-[class*="item_"][class*="active_"] {
-  background: rgba(176, 38, 255, 0.08) !important;
-  border: 1.5px solid #b026ff !important;
-  box-shadow: 0 0 12px rgba(176, 38, 255, 0.65), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
-  border-radius: 6px !important;
-}
-
-[class*="wrapper_"][class*="link_"]:hover,
-[class*="interactive_"]:hover,
-[class*="peopleListItem_"]:hover,
-[class*="member_"]:hover [class*="memberInner_"] {
-  border: 1px solid rgba(176, 38, 255, 0.55) !important;
-  box-shadow: 0 0 10px rgba(176, 38, 255, 0.35) !important;
-  border-radius: 6px !important;
-}
-
-/* Barra messaggi e ricerca */
-[class*="channelTextArea_"] {
-  border: 1px solid rgba(176, 38, 255, 0.3) !important;
-  box-shadow: none !important;
-}
-[class*="channelTextArea_"]:focus-within {
-  border: 1.5px solid #b026ff !important;
-  box-shadow: 0 0 16px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.2) !important;
-}
-
-[class*="searchBar_"],
-[class*="searchBarComponent_"] {
-  border: 1px solid rgba(176, 38, 255, 0.25) !important;
-  box-shadow: none !important;
-}
-[class*="searchBar_"]:focus-within,
-[class*="searchBarComponent_"]:focus-within {
-  border: 1.5px solid #b026ff !important;
-  box-shadow: 0 0 14px rgba(176, 38, 255, 0.65) !important;
-}
-
-/* Tasto Home: bordo viola neon + riattiva logo Discord nativo */
-[class*="wrapper_"][class*="selected_"] [class*="childWrapper_"],
-[class*="wrapper_"]:hover [class*="childWrapper_"] {
-  background-color: rgba(176, 38, 255, 0.08) !important;
-  border: 1.5px solid #b026ff !important;
-  box-shadow: 0 0 12px rgba(176, 38, 255, 0.7), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
-  border-radius: 14px !important;
-}
-
-[class*="childWrapper_"] > svg {
-  background: none !important;
-}
-[class*="childWrapper_"] path {
-  display: block !important;
-  fill: #ffffff !important;
-  filter: drop-shadow(0 0 5px rgba(176, 38, 255, 0.9)) !important;
-}
-
-/* Profilo laterale destro nero */
-[class*="user-profile-sidebar"] {
-  --profile-gradient-primary-color: #020105 !important;
-  --profile-gradient-secondary-color: #020105 !important;
-}
-
