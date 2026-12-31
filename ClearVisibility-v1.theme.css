@@ -222,4 +222,21 @@
   fill: #ffffff !important;
   filter: drop-shadow(0 0 5px rgba(176, 38, 255, 0.9)) !important;
 }
+/* =========================================================
+   AGGIUNTA: SOLO BORDO VIOLA NEON SUI PULSANTI VOCALI IN BASSO
+   ========================================================= */
+[class*="panels_"] [class*="actionButtons_"] button {
+  background: rgba(176, 38, 255, 0.08) !important;
+  background-color: rgba(176, 38, 255, 0.08) !important;
+  border: 1.5px solid #b026ff !important;
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.65), inset 0 0 8px rgba(176, 38, 255, 0.25) !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease !important;
+}
+
+[class*="panels_"] [class*="actionButtons_"] button:hover {
+  background: rgba(176, 38, 255, 0.16) !important;
+  background-color: rgba(176, 38, 255, 0.16) !important;
+  box-shadow: 0 0 16px rgba(176, 38, 255, 0.85), inset 0 0 10px rgba(176, 38, 255, 0.35) !important;
+}
 
